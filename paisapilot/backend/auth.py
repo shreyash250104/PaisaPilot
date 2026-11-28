@@ -1,3 +1,4 @@
+import os
 import bcrypt, jwt
 from datetime import datetime, timedelta, timezone
 from fastapi import Depends, HTTPException
@@ -6,7 +7,7 @@ from sqlalchemy.orm import Session
 from database import get_db
 from models import User
 
-SECRET_KEY = "change-this-to-a-long-random-string"
+SECRET_KEY = os.getenv("SECRET_KEY", "change-this-to-a-long-random-string")
 ALGORITHM = "HS256"
 bearer = HTTPBearer()
 
